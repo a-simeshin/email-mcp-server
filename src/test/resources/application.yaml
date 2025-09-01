@@ -1,0 +1,58 @@
+server.port: 8080
+
+spring:
+  application:
+    name: mail-mcp-application
+
+spring.mail:
+    host: localhost
+    port: 3025
+    username: sender@test.com
+    password: test
+    smtp:
+      auth: true
+      starttls:
+        enable: true
+        required: true
+
+spring.ai.mcp.server:
+  type: async
+  enabled: true
+
+spring.ai.mcp.client:
+  type: async
+  sse:
+    connections:
+      server1:
+        url: http://localhost:8080
+  enabled: false
+
+management:
+  tracing:
+    sampling:
+      probability: 1
+  otlp:
+    tracing:
+      export:
+        enabled: ${MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED:false}
+      transport: ${MANAGEMENT_OTLP_TRACING_TRANSPORT:http}
+      endpoint: ${MANAGEMENT_OTLP_TRACING_ENDPOINT:localhost:8080}
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  observations:
+    annotations:
+      enabled: true
+
+spring.ai.gigachat:
+  scope: ${SPRING_AI_GIGACHAT_SCOPE:GIGACHAT_API_CORP}
+  client-id: ${SPRING_AI_GIGACHAT_CLIENT_ID}
+  client-secret: ${SPRING_AI_GIGACHAT_CLIENT_SECRET}
+  unsafe-ssl: ${SPRING_AI_GIGACHAT_UNSAFE_SSL:true}
+  chat:
+    options:
+      model: ${SPRING_AI_GIGACHAT_MODEL:GigaChat-2}
+      temperature: ${SPRING_AI_GIGACHAT_TEMPERATURE:0.5}
+      top-p: ${SPRING_AI_GIGACHAT_TOP_P:0.5}
+      max-tokens: ${SPRING_AI_GIGACHAT_MAX_TOKENS:500}
